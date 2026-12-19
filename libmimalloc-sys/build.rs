@@ -5,17 +5,11 @@ use std::path::{Path, PathBuf};
 fn main() {
     let mut build = cc::Build::new();
 
-    let version = if env::var("CARGO_FEATURE_V2").is_ok() {
-        "v2"
-    } else {
-        "v3"
-    };
-
     let cargo_manifest_dir = env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR not set");
     let include_root = Path::new(&cargo_manifest_dir)
         .join("c_src")
         .join("mimalloc")
-        .join(version);
+        .join("v3");
     let include_dir = include_root
         .join("include")
         .to_str()
@@ -27,8 +21,8 @@ fn main() {
     // environment variable.
     println!("cargo:INCLUDE_DIR={include_dir}");
 
-    build.include(format!("c_src/mimalloc/{version}/include"));
-    build.include(format!("c_src/mimalloc/{version}/src"));
+    build.include(&include_dir);
+    build.include(include_root.join("src"));
 
     let target_os = env::var("CARGO_CFG_TARGET_OS").expect("target_os not defined!");
     let target_family = env::var("CARGO_CFG_TARGET_FAMILY").expect("target_family not defined!");

@@ -3,7 +3,7 @@
 [![Latest Version]][crates.io] [![Documentation]][docs.rs]
 
 A drop-in global allocator wrapper around the [mimalloc](https://github.com/microsoft/mimalloc) allocator.
-Mimalloc is a general purpose, performance oriented allocator built by Microsoft.
+This fork targets mimalloc v3.7.2.
 
 ## Usage
 
@@ -30,16 +30,6 @@ To enable secure mode, put in `Cargo.toml`:
 ```ini
 [dependencies]
 mimalloc = { version = "*", features = ["secure"] }
-```
-
-## Usage with v2
-
-By default this library uses mimalloc `v3`.
-To use MiMalloc `v2`, write in `Cargo.toml`:
-
-```ini
-[dependencies]
-mimalloc = { version = "*", features = ["v2"] }
 ```
 
 [crates.io]: https://crates.io/crates/mimalloc
