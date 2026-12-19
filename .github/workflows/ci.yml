@@ -57,35 +57,8 @@ jobs:
       - name: Test (extended)
         run: cargo test --features extended
 
-      - name: Test libmimalloc-sys crate bindings (extended)
-        run: cargo run --features libmimalloc-sys-test/extended -p libmimalloc-sys-test
-
-      - name: Build (v2, secure)
-        run: cargo build --features v2,secure
-
-      - name: Test (v2, secure)
-        run: cargo test --features v2,secure
-
-      - name: Test libmimalloc-sys crate bindings (v2, secure)
-        run: cargo run --features libmimalloc-sys-test/v2,libmimalloc-sys-test/secure -p libmimalloc-sys-test
-
-      - name: Build (v2, no secure)
-        run: cargo build --features v2
-
-      - name: Test (v2, no secure)
-        run: cargo test --features v2
-
-      - name: Test libmimalloc-sys crate bindings (v2, no secure)
-        run: cargo run --features libmimalloc-sys-test/v2 -p libmimalloc-sys-test
-
-      - name: Build (v2, extended)
-        run: cargo build --features v2,extended
-
-      - name: Test (v2, extended)
-        run: cargo test --features v2,extended
-
-      - name: Test libmimalloc-sys crate bindings (v2, extended)
-        run: cargo run --features libmimalloc-sys-test/v2,libmimalloc-sys-test/extended -p libmimalloc-sys-test
+      - name: Test libmimalloc-sys crate bindings (extended and arena)
+        run: cargo run --features libmimalloc-sys-test/arena -p libmimalloc-sys-test
 
       - name: Test override dylib
         if: ${{ !contains(matrix.os, 'windows') }}
